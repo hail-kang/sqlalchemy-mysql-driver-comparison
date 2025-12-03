@@ -1,0 +1,28 @@
+[mysqld]
+# Character set
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+
+# Connection settings
+max_connections = 500
+
+# InnoDB settings
+innodb_buffer_pool_size = 512M
+innodb_log_file_size = 128M
+innodb_flush_log_at_trx_commit = 2
+
+# Performance Schema (enabled for detailed analysis)
+performance_schema = ON
+performance_schema_consumer_events_statements_history = ON
+performance_schema_consumer_events_statements_history_long = ON
+
+# Logging
+slow_query_log = 1
+slow_query_log_file = /var/lib/mysql/slow.log
+long_query_time = 0.5
+
+# Binary logging disabled
+skip-log-bin
+
+[client]
+default-character-set = utf8mb4
